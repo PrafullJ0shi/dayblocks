@@ -1,0 +1,22 @@
+{
+  "instances": 2000,
+  "seed": 20261201,
+  "policies": {
+    "deadline": {
+      "deadlines_met": 0.978,
+      "weeks_with_every_deadline_met": 0.9135,
+      "mean_worst_lateness_minutes": 21.6
+    },
+    "priority": {
+      "deadlines_met": 0.8651,
+      "weeks_with_every_deadline_met": 0.529,
+      "mean_worst_lateness_minutes": 724.0
+    },
+    "listed": {
+      "deadlines_met": 0.809,
+      "weeks_with_every_deadline_met": 0.386,
+      "mean_worst_lateness_minutes": 1163.2
+    }
+  },
+  "tasks_with_deadline": 10927
+}

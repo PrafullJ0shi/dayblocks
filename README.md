@@ -78,7 +78,7 @@ Then:
 ```powershell
 dayblocks plan examples\week.txt --busy examples\classes.ics --now 2026-12-01T09:00
 dayblocks plan examples\week.txt --days mon-fri --hours 10:00-18:00 --ics week.ics
-dayblocks next examples\week.txt
+dayblocks next examples\week.txt --now 2026-12-01T09:05
 ```
 
 ```text

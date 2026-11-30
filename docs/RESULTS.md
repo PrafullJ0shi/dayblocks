@@ -21,8 +21,8 @@ in lateness.
 
 Working in the order a list was written, which is what most people do with a to-do list,
 missed every deadline in a week far more often. Sorting by priority alone helped, but less
-than sorting by deadline. In the 8.6% of weeks where dayblocks still misses something, the
-week is overbooked, and dayblocks says so before showing the plan.
+than sorting by deadline. In the 8.6% of weeks where dayblocks still misses a deadline, it lists
+each late task and by how many minutes before it shows the plan.
 
 ## Limits
 

@@ -43,5 +43,5 @@ scripts.
 ## Calendar output
 
 `--ics FILE` writes one event per block (optionally breaks too) as an RFC 5545 calendar
-with local "floating" times, which Google Calendar, Outlook and Apple Calendar import as
-times in the calendar's own zone.
+with local "floating" times, which calendar apps read as times in the calendar's own
+zone.

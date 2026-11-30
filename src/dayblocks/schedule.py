@@ -100,10 +100,12 @@ def plan(tasks: list[Task], now: datetime, s: Settings | None = None,
         if last_end is not None and (t - last_end) >= timedelta(minutes=s.brk):
             worked = 0      # a gap (meeting, night) counts as a break
         while qi < len(queue) and t < we:
-            if worked >= s.focus and s.brk:
-                be = min(we, t + timedelta(minutes=s.brk))
-                blocks.append(Block(t, be, "break"))
-                t, worked = be, 0
+            if worked >= s.focus:
+                if s.brk:
+                    be = min(we, t + timedelta(minutes=s.brk))
+                    blocks.append(Block(t, be, "break"))
+                    t = be
+                worked = 0
                 continue
             task, left = queue[qi]
             room = int((we - t).total_seconds() // 60)

@@ -1,0 +1,9 @@
+# A student's week. Durations are estimates; deadlines use "due".
+Physics lab report 3h due thu 17:00 !high #physics
+Revise thermodynamics for the quiz 2h due wed 09:00 #physics
+Read chapter 4 of the economics text 1h30m #econ
+- [ ] Email the lab TA about the missing data 10m due today
+- [ ] Group project slides 2h due fri 12:00 #project
+- [x] Submit the library form 5m
+Practise two past papers 4h due sat !high
+Tidy notes 45m !low

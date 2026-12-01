@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dayblocks: time blocking planner from a plain-text to-do list</title>
+  <!-- seo -->
+  <meta name="description" content="Turn a plain-text to-do list into a time-blocked daily plan around your classes or meetings, earliest deadline first, with breaks, late warnings and an .ics calendar export. Python CLI.">
+  <meta name="author" content="Prafull Joshi">
+  <link rel="canonical" href="https://prafullj0shi.github.io/dayblocks/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="dayblocks">
+  <meta property="og:title" content="dayblocks: time blocking planner from a plain-text to-do list">
+  <meta property="og:description" content="Turn a plain-text to-do list into a time-blocked daily plan around your classes or meetings, earliest deadline first, with breaks, late warnings and an .ics calendar export. Python CLI.">
+  <meta property="og:url" content="https://prafullj0shi.github.io/dayblocks/">
+  <meta property="og:image" content="https://prafullj0shi.github.io/dayblocks/assets/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="dayblocks: time blocking planner from a plain-text to-do list">
+  <meta name="twitter:description" content="Turn a plain-text to-do list into a time-blocked daily plan around your classes or meetings, earliest deadline first, with breaks, late warnings and an .ics calendar export. Python CLI.">
+  <meta name="twitter:image" content="https://prafullj0shi.github.io/dayblocks/assets/social-preview.png">
+  <!-- /seo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#FAF9F6; --ink:#1B1D22; --muted:#5B606B; --rule:#DAD7CF; --accent:#3F5E8C; --code:#F1EFEA; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#14161A; --ink:#ECEAE5; --muted:#A2A6AF; --rule:#2C2F36; --accent:#93B1DE; --code:#1D2025; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 'Bitter', system-ui, sans-serif; }
+    main { max-width: 920px; margin: 0 auto; padding: 56px 24px 72px; }
+    h1 { font-family:'Bitter', serif; font-size: 56px; line-height:1; margin:0 0 8px; border-left: 8px solid var(--accent); padding-left: 16px; }
+    h2 { font-family:'Bitter', serif; font-size: 24px; margin: 40px 0 8px; }
+    .lead { font-size: 20px; color: var(--ink); max-width: 760px; }
+    .links { color: var(--muted); }
+    a { color: var(--accent); }
+    pre { background: var(--code); border:1px solid var(--rule); border-radius:4px; padding:16px; overflow:auto; font: 14px/1.5 'JetBrains Mono', monospace; }
+    figure { margin: 24px 0; } figure img { width:100%; border:1px solid var(--rule); border-radius:4px; }
+    figcaption { color: var(--muted); font-size: 14px; }
+    li { margin: 4px 0; }
+    footer { margin-top: 48px; border-top:1px solid var(--rule); padding-top:16px; color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>dayblocks</h1>
+    <p class="lead">dayblocks turns a plain-text to-do list into a time-blocked plan. It fits your tasks into free hours around classes or meetings, earliest deadline first, with a break after every focus block, warns you first when something will not fit before its deadline, and exports the plan as a calendar file.</p>
+    <p class="links"><a href="https://github.com/PrafullJ0shi/dayblocks">Source on GitHub</a> · <a href="https://github.com/PrafullJ0shi/dayblocks/blob/main/docs/METHOD.md">Method</a> · <a href="https://github.com/PrafullJ0shi/dayblocks/blob/main/docs/RESULTS.md">Results</a></p>
+    <figure><img src="assets/demo-plan.png" alt="The example week planned around three classes" loading="lazy"><figcaption>The example week planned around three classes</figcaption></figure>
+    <figure><img src="assets/demo-tight.png" alt="With 09:00-13:00 hours, the quiz revision is flagged as 30 minutes late" loading="lazy"><figcaption>With 09:00-13:00 hours, the quiz revision is flagged as 30 minutes late</figcaption></figure>
+    <h2>What is measured</h2>
+    <ul>
+      <li>On 2,000 synthetic weeks, earliest deadline first met 97.8% of deadlines (91.4% of weeks fully on time), against 86.5% for highest priority first and 80.9% for the order as written.</li>
+      <li>pytest: 17 passed, 0 failed. Python standard library only.</li>
+      <li>The weeks are synthetic: this tests the planning logic, not how well people estimate or follow a plan.</li>
+    </ul>
+    <h2>Install on Windows</h2>
+    <pre>git clone https://github.com/PrafullJ0shi/dayblocks
+cd dayblocks
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e &quot;.[dev]&quot;</pre>
+    <h2>Use it</h2>
+    <pre>dayblocks plan examples\week.txt --busy examples\classes.ics --now 2026-12-01T09:00
+dayblocks plan examples\week.txt --days mon-fri --hours 10:00-18:00 --ics week.ics
+dayblocks next examples\week.txt --now 2026-12-01T09:05
+
+Email the lab TA about the missing data, now, for 10m.</pre>
+    <footer>MIT licence. Built with AI-assisted coding; every figure comes from a script in the repository. Source: <a href="https://github.com/PrafullJ0shi/dayblocks">github.com/PrafullJ0shi/dayblocks</a></footer>
+  </main>
+</body>
+</html>

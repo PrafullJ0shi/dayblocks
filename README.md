@@ -13,12 +13,16 @@
   <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-3F5E8C">
 </p>
 
+# dayblocks: a time blocking planner that turns a to-do list into a daily schedule with breaks and deadline warnings
+
 **dayblocks** turns a plain-text task list into a time-blocked plan. Write each task with a
 rough duration and, if it has one, a deadline. dayblocks fits the work into your free hours
 around your classes or meetings, earliest deadline first, with a break after every focus
 block. If something will not fit before its deadline, it says so first, by how many
 minutes. `dayblocks next` shows only the one thing to do now. The plan can be imported into
 any calendar app.
+
+**Project page:** [prafullj0shi.github.io/dayblocks](https://prafullj0shi.github.io/dayblocks/)
 
 ## Who it is for
 
@@ -107,12 +111,23 @@ deadline first, which minimises the worst lateness for one person doing one thin
 (Jackson's rule). Work is split into focus blocks with breaks, and blocks under 15 minutes are
 not created unless they finish a task. Details: [docs/METHOD.md](docs/METHOD.md).
 
+```mermaid
+flowchart LR
+  T["task list .txt"] --> P["parse: duration,<br/>deadline, priority"]
+  C["busy calendar .ics"] --> F["free windows"]
+  P --> S["earliest deadline first<br/>focus blocks + breaks"]
+  F --> S
+  S --> O["plan, late warnings,<br/>next task, .ics export"]
+```
+
 ## Tests
 
 ```powershell
 pytest                           # 17 tests
 python scripts/benchmark.py      # the order comparison in docs/RESULTS.md
 ```
+
+Result on 1 December 2026: 17 passed, 0 failed.
 
 ## Project layout
 
@@ -131,6 +146,20 @@ tests/                      pytest suite
 
 [Method](docs/METHOD.md) · [Results](docs/RESULTS.md) · [Roadmap](docs/ROADMAP.md) ·
 [Changelog](CHANGELOG.md) · [Design notes](DESIGN.md)
+
+## Roadmap
+
+- Expand repeating calendar events (RRULE) for a weekly timetable.
+- `dayblocks done "task"` to tick a task off and re-plan from now.
+- Compare planned and actual time and suggest a personal estimate multiplier.
+
+Full list: [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Limits
+
+- The benchmark uses 2,000 synthetic weeks, so it tests the planning logic, not how well people estimate or follow a plan.
+- Repeating calendar events in `--busy` files are not expanded yet.
+- One person doing one thing at a time; no task dependencies.
 
 ## Credits
 
